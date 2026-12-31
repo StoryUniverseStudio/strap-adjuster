@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
+  "schema": 1,
+  "name": "strap-adjuster",
+  "title": "Strap adjuster",
+  "description": "An adjustable plastic slide buckle for webbing straps, for Blender.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/strap-adjuster",
+  "tags": ["backpack", "bag", "buckle", "fastener", "modern", "plastic", "strap", "webbing"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "strap-adjuster-25", "name": "Strap adjuster 25", "offer": {"kind": "node_group", "name": "Strap adjuster"}, "settings": {}},
+    {
+      "id": "strap-adjuster-38",
+      "name": "Strap adjuster 38",
+      "offer": {"kind": "node_group", "name": "Strap adjuster"},
+      "settings": {"Strap width": 0.038, "Length": 0.038, "Seed": 2}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Strap adjuster",
+        "kind": "node_group",
+        "file": "Strap adjuster.blend",
+        "settings": [
+          {"name": "Strap width", "type": "number", "unit": "m", "default": 0.025, "min": 0.01, "max": 0.08},
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.031, "min": 0.02, "max": 0.08, "description": "Along the strap"},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.0042, "min": 0.002, "max": 0.01},
+          {
+            "name": "Bar",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0044,
+            "min": 0.002,
+            "max": 0.01,
+            "description": "The width of each crossbar"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Plastic"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Strap adjuster", "kind": "object", "file": "Strap adjuster.blend"}
+    ]
+  }
+}
